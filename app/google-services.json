@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "549835908067",
+    "project_id": "fireplan-3a934",
+    "storage_bucket": "fireplan-3a934.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:549835908067:android:77841a60726c4e150636d6",
+        "android_client_info": {
+          "package_name": "com.iessanalberto.dam2.fireplan"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "549835908067-vh0cv4dsh66fpqj05hpsvn91re1f7614.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCbqkuZO6Z4P5HqnpCYNWsfdtdgeGlz72I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "549835908067-vh0cv4dsh66fpqj05hpsvn91re1f7614.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
