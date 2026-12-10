@@ -66,7 +66,6 @@ fun LoginBodyContent(
         horizontalAlignment = Alignment.CenterHorizontally) {
 
         // Logo
-        // TODO
 
         // Letra de "FirePlan"
         // TODO
