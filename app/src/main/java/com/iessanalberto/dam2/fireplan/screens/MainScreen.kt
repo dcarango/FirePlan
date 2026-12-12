@@ -26,12 +26,12 @@ import com.iessanalberto.dam2.fireplan.components.PlanCard
 import com.iessanalberto.dam2.fireplan.views.MenuViewModel
 
 @Composable
-fun MainScreen( onBackButton: () -> Unit, onCardPress: () -> Unit ){
+fun MainScreen( onBackButton: () -> Unit, onCardPress: (String) -> Unit ){
     Scaffold() { innerPadding ->
         MainScreenBodyContent(
             modifier = Modifier.padding(paddingValues = innerPadding),
             onBackButton = onBackButton,
-            onCardPress = onCardPress,
+            onCardPress = onCardPress
         )
     }
 }
@@ -40,11 +40,14 @@ fun MainScreen( onBackButton: () -> Unit, onCardPress: () -> Unit ){
 fun MainScreenBodyContent(
     modifier: Modifier,
     onBackButton: () -> Unit,
-    onCardPress: () -> Unit ) {
+    onCardPress: (String) -> Unit ) {
 
     val menuViewModel: MenuViewModel = viewModel()
     val menuState by menuViewModel.menuState.collectAsState()
 
+    LaunchedEffect(Unit) {
+        menuViewModel.buscar()
+    }
 
     Column(
         modifier = modifier.fillMaxSize(),
@@ -62,18 +65,20 @@ fun MainScreenBodyContent(
         if (menuState.isLoading) {
             CircularProgressIndicator()
         } else {
+            // Mensaj en caso de estar vacío
             if (menuState.listaPlanes.isEmpty()) {
                 Spacer(modifier = Modifier.height(32.dp))
                 Text(text = menuState.errorMessage)
             } else {
+                // LazyColum
                 LazyColumn(
-                    modifier = modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth(),
                     verticalArrangement = Arrangement.Top,
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     items(menuState.listaPlanes) {
                             plan ->
-                        PlanCard(plan = plan, onClick = onCardPress)
+                        PlanCard(plan = plan, onClick = {onCardPress(plan.id)})
                     }
                 }
             }

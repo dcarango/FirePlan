@@ -1,9 +1,11 @@
 package com.iessanalberto.dam2.probandologinfirebase.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.iessanalberto.dam2.fireplan.screens.EditDeleteScreen
 import com.iessanalberto.dam2.fireplan.screens.LoginScreen
 import com.iessanalberto.dam2.fireplan.screens.MainScreen
@@ -19,19 +21,30 @@ fun AppNavigation(){
                 onLoginSuccess = {navController.navigate(AppScreens.MainScreen.route)},
                 onRegisterButton = {navController.navigate(AppScreens.RegisterScreen.route)}
             ) }
-        composable(route = AppScreens.MainScreen.route){
-            MainScreen(
-                onBackButton = { navController.navigate(AppScreens.LoginScreen.route) },
-                onCardPress = { navController.navigate(AppScreens.EditDeleteScreen.route) }
-            ) }
         composable( route = AppScreens.RegisterScreen.route) {
             RegisterScreen(
-                onBackButton = { navController.navigate(AppScreens.LoginScreen.route) },
+                onBackButton = { navController.popBackStack() },
                 onRegisterSuccess = { navController.navigate(AppScreens.LoginScreen.route) }
             ) }
-        composable(route = AppScreens.EditDeleteScreen.route) {
+        composable(route = AppScreens.MainScreen.route){
+            MainScreen(
+                onBackButton = { navController.popBackStack() },
+                // Forma de pasar id por navegacion apartir de una lamda
+                onCardPress = { id ->
+                    navController.navigate("${AppScreens.EditDeleteScreen.route}/$id")
+                }
+            ) }
+
+        // Navegacion con argumentos
+        composable(route = AppScreens.EditDeleteScreen.route + "/{id}",
+            arguments = listOf(navArgument(name = "id") {type = NavType.StringType})
+        ) {
+            backStackEntry ->
+            val id = backStackEntry.arguments?.getString("id") ?: ""
             EditDeleteScreen(
-                onBackButton = { navController.navigate(AppScreens.MainScreen.route) }
+                onBackButton = { navController.navigate(AppScreens.MainScreen.route)
+                },
+                id = id
             ) }
     }
 }

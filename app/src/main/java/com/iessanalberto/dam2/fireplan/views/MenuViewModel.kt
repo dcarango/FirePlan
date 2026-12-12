@@ -28,35 +28,33 @@ class MenuViewModel: ViewModel() {
 
     // Funciones de negocio
     fun buscar() {
-
-        var plan: Plan
-        var listaAux = mutableListOf<Plan>()
-
         _menuState.update { it.copy(isLoading = true) }
 
         viewModelScope.launch {
-            val documents = db.collection("Planes")
-                .whereEqualTo("nombre",_menuState.value.nombre)
-                .get()
-                .await()
+            try {
+                val documents = if (_menuState.value.nombre.isBlank()) {
+                    db.collection("Planes").get().await()
+                } else {
+                    db.collection("Planes").whereEqualTo("nombre",_menuState.value.nombre).get().await()
+                }
 
-            //listaAux = documents.toObjects<Plan>() as MutableList<Plan>
-
-            for (document in documents) {
-                plan = Plan()
-                plan = document.toObject(Plan::class.java)
-                listaAux.add(plan)
+                val listaAux = documents.toObjects<Plan>()
+                _menuState.update { it.copy(
+                    isLoading = false,
+                    listaPlanes = listaAux,
+                    errorMessage = if (listaAux.isEmpty()) "No hay planes para mostrar." else ""
+                ) }
+                //if (listaAux.isEmpty()) {
+                //    _menuState.update { it.copy(errorMessage = "No hay planes para mostrar.") }
+                //}
+            } catch (excepcion: Exception) {
+                _menuState.update {
+                    it.copy(
+                        isLoading = false,
+                        errorMessage = "Error al buscar planes: ${excepcion.message}"
+                    )
+                }
             }
-
-            if (documents.isEmpty) {
-               _menuState.update { it.copy(errorMessage = "No hay planes para mostrar.") }
-            }
-
-            _menuState.update { it.copy(
-                isLoading = false,
-                listaPlanes = listaAux
-            ) }
         }
     }
-
 }
