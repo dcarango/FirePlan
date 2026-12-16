@@ -7,7 +7,7 @@ data class MenuState (
     val listaPlanes: List<Plan> = emptyList(),
     val nombre: String = "",
     val descripcion: String = "",
-    val presupuesto: Int = 0,
+    val presupuesto: String = "",
     val sitio: String = "",
     val isLoading: Boolean = false,
     val errorMessage: String = ""

@@ -33,6 +33,9 @@ class EditDeleteViewModel: ViewModel() {
     fun onPresupuestoChanged (presupuesto: String) {
         _editDeleteState.update { it.copy(presupuesto=presupuesto) }
     }
+    fun clearErrorMessage() {
+        _editDeleteState.update { it.copy(errorMessage = "") }
+    }
 
     // Funciones de negocio
     // - Función que busca una cita por su id en Firebase, el id se pasa de la ventana
@@ -59,23 +62,69 @@ class EditDeleteViewModel: ViewModel() {
                 }
             } catch (exception: Exception) {
                 _editDeleteState.update { it.copy(
-                    isLoading = false,
-                    errorMessage = "Error al cargar el plan selecionado: ${exception.message}") }
+                    errorMessage = "Error al cargar el plan selecionado: ${exception.message}",
+                    isLoading = false
+                  ) }
             }
         }
     }
 
-
-    fun actualizar() {
-
+    fun actualizar(id: String) {
         _editDeleteState.update { it.copy(isLoading = true) }
         viewModelScope.launch {
             try {
                 var state = _editDeleteState.value
+                val plan = Plan(
+                    id = id,
+                    nombre = state.nombre,
+                    descripcion = state.descripcion,
+                    sitio = state.sitio,
+                    presupuesto = state.presupuesto
+                )
 
-
+                db.collection("Planes").document(id)
+                    .set(plan)
+                    .await()
+                /**
+                 * .set = recibe un objeto, lo sobre escribe y en caso de no existir lo crea.
+                 * .update = actualiza campos en especifico, no recibe objetos, lanza excepciones.
+                 */
+                _editDeleteState.update {
+                    it.copy(
+                        errorMessage = "Plan actualizado correctamente.",
+                        isLoading = false
+                        )
+                }
             } catch (exception: Exception) {
+                _editDeleteState.update {
+                    it.copy(
+                        errorMessage = "Error al actualizar plan: {${exception.message}}",
+                        isLoading = false
+                       )
+                }
+            }
+        }
+    }
 
+    fun eliminar(id: String) {
+        _editDeleteState.update { it.copy(isLoading = true) }
+        viewModelScope.launch {
+            try {
+                var state = _editDeleteState.value
+                db.collection("Planes").document(id)
+                    .delete()
+                    .await()
+
+                _editDeleteState.update {
+                    it.copy( isLoading = false )
+                }
+            } catch (exception: Exception) {
+                _editDeleteState.update {
+                    it.copy(
+                        errorMessage = "Error al eliminar plan: {${exception.message}}",
+                        isLoading = false
+                        )
+                }
             }
         }
     }

@@ -17,19 +17,21 @@ import kotlinx.coroutines.tasks.await
 class MenuViewModel: ViewModel() {
     private val _menuState = MutableStateFlow(MenuState())
     val menuState: StateFlow<MenuState> = _menuState.asStateFlow()
-
     val db = Firebase.firestore
 
     // Funciones para actualizar estados -
     fun onNombreChanged (nombre: String ) {
         _menuState.update { it.copy(nombre = nombre)  }
     }
+    fun clearErrorMessage() {
+        _menuState.update { it.copy(errorMessage = "") }
+    }
+
     // TODO el resto de estados para la busqueda.
 
     // Funciones de negocio
     fun buscar() {
         _menuState.update { it.copy(isLoading = true) }
-
         viewModelScope.launch {
             try {
                 val documents = if (_menuState.value.nombre.isBlank()) {
@@ -41,12 +43,8 @@ class MenuViewModel: ViewModel() {
                 val listaAux = documents.toObjects<Plan>()
                 _menuState.update { it.copy(
                     isLoading = false,
-                    listaPlanes = listaAux,
-                    errorMessage = if (listaAux.isEmpty()) "No hay planes para mostrar." else ""
-                ) }
-                //if (listaAux.isEmpty()) {
-                //    _menuState.update { it.copy(errorMessage = "No hay planes para mostrar.") }
-                //}
+                    listaPlanes = listaAux,) }
+
             } catch (excepcion: Exception) {
                 _menuState.update {
                     it.copy(

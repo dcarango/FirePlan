@@ -45,6 +45,8 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    // Iconos
+    implementation("androidx.compose.material:material-icons-core")
     // Navegación
     implementation ("androidx.navigation:navigation-compose:2.10.2")
     // Firebase (TODO IMPORTANTE QUE SEA LA 31.0.0. PORQUE LA ACTUAL NO SIRVE PA´ NA (acordarse de los plugins de arriba)
