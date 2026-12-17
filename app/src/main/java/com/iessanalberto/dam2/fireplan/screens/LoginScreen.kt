@@ -1,15 +1,20 @@
 package com.iessanalberto.dam2.fireplan.screens
 
 import android.widget.Toast
+import androidx.compose.foundation.content.contentReceiver
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -17,6 +22,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.iessanalberto.dam2.fireplan.views.LoginViewModel
 import kotlin.compareTo
@@ -34,12 +40,13 @@ import kotlin.compareTo
  */
 
 @Composable
-fun LoginScreen(onLoginSuccess: () -> Unit, onRegisterButton: () -> Unit) {
+fun LoginScreen(onLoginSuccess: () -> Unit, onRegisterButton: () -> Unit, onPasswordForget: () -> Unit) {
     Scaffold() {innerPadding ->
         LoginBodyContent(
             modifier = Modifier.padding(paddingValues = innerPadding),
             onLoginSuccess = onLoginSuccess,
-            onRegisterButton = onRegisterButton
+            onRegisterButton = onRegisterButton,
+            onPasswordForget = onPasswordForget
             )
     }
 }
@@ -48,7 +55,8 @@ fun LoginScreen(onLoginSuccess: () -> Unit, onRegisterButton: () -> Unit) {
 fun LoginBodyContent(
     modifier: Modifier,
     onLoginSuccess: () -> Unit,
-    onRegisterButton: () -> Unit
+    onRegisterButton: () -> Unit,
+    onPasswordForget: () -> Unit
 ) {
 
     val context = LocalContext.current
@@ -80,24 +88,39 @@ fun LoginBodyContent(
             label = { Text(text = "Introduce contraseña") },
             onValueChange = {loginViewModel.onPasswordChanged(password = it)}
         )
+        Spacer(modifier = Modifier.height(20.dp))
+
         if (loginState.isLoading) { // Si está cargado, muestra el circular progress, si no botón conectar
             CircularProgressIndicator()
         } else {
-            // Btn conectar
-            Button(
-                enabled = loginState.usuario.isNotBlank() && loginState.password.isNotBlank(), // el boton se habilita solo si tiene campos
-                onClick = {
-                    loginViewModel.conectar()
-                }) {
-                Text(text = "Conectar")
+            Row(
+                modifier = Modifier.padding(10.dp),
+                horizontalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                // Btn conectar
+                Button(
+                    enabled = loginState.usuario.isNotBlank() && loginState.password.isNotBlank(), // el boton se habilita solo si tiene campos
+                    onClick = {
+                        loginViewModel.conectar()
+                    }) {
+                    Text(text = "Conectar")
+                }
+                // Btn registrar
+                Button(
+                    onClick = {
+                        onRegisterButton()
+                    }) {
+                    Text(text = "Registrar")
+                }
             }
-            // Btn registrar
-            Button(
-                onClick = {
-                    onRegisterButton()
-                }) {
-                Text(text = "Registrar")
+            Spacer(modifier = Modifier.height(20.dp))
+
+            TextButton(
+                onClick = { onPasswordForget() }
+            ) {
+                Text(text = "¿Olvidaste tu contraseña?")
             }
+
         }
         if (loginState.errorMessage.isNotBlank()) {
             Toast.makeText(context,loginState.errorMessage, Toast.LENGTH_SHORT).show()

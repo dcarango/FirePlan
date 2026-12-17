@@ -140,6 +140,11 @@ fun EditDeleteBodyContent (
                 label = {Text(text = "Descripción")}
             )
             OutlinedTextField(
+                value = editDeleteState.sitio,
+                onValueChange = { texto -> editDeleteViewModel.onSitioChanged(texto)},
+                label = {Text(text = "Sitio")}
+            )
+            OutlinedTextField(
                 value = editDeleteState.presupuesto,
                 onValueChange = { texto -> editDeleteViewModel.onPresupuestoChanged(texto)},
                 label = {Text(text = "Presupuesto")}

@@ -15,9 +15,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -78,12 +75,18 @@ fun AddBodyContent (
                 label = {Text(text = "Descripción")}
             )
             OutlinedTextField(
+                value = addState.sitio,
+                onValueChange = { texto -> addViewModel.onSitioChanged(texto)},
+                label = {Text(text = "Sitio")}
+            )
+            OutlinedTextField(
                 value = addState.presupuesto,
                 onValueChange = { texto -> addViewModel.onPresupuestoChanged(texto)},
                 label = {Text(text = "Presupuesto")}
             )
             Spacer(modifier = Modifier.height(30.dp))
             Button(
+                enabled = addState.nombre.isNotBlank() && addState.sitio.isNotBlank() && addState.descripcion.isNotBlank() && addState.presupuesto.isNotBlank(),
                 onClick = {
                     addViewModel.insertar()
                     onBackButton()
