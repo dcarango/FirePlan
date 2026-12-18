@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 
 @Composable
 fun RegisterScreen( onRegisterSuccess: () -> Unit, onBackButton: () -> Unit
@@ -23,5 +24,6 @@ fun RegisterScreenBodyContent(
     onBackButton: () -> Unit,
     onRegisterSuccess: () -> Unit
 ) {
-
+    val context = LocalContext.current
+    val re
 }

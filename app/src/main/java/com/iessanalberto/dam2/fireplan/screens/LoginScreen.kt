@@ -58,7 +58,6 @@ fun LoginBodyContent(
     onRegisterButton: () -> Unit,
     onPasswordForget: () -> Unit
 ) {
-
     val context = LocalContext.current
     val loginViewModel: LoginViewModel = viewModel()
     val loginState by loginViewModel.loginState.collectAsState()
@@ -131,5 +130,4 @@ fun LoginBodyContent(
             }
         }
     }
-
 }
